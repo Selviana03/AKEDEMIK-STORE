@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Akademik Store</title>
+    <style>
+        /* CSS: Tampilan (Mirip dengan styling Flutter) */
+        body { font-family: sans-serif; margin: 0; background-color: #f4f4f9; }
+        header { background: #1a237e; color: white; padding: 20px; text-align: center; }
+        .container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; padding: 20px; }
+        .card { background: white; padding: 15px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; }
+        .btn { background: #1a237e; color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; }
+        #checkout-section { padding: 20px; background: white; margin: 20px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Akademik Store</h1>
+    <button onclick="showCatalog()">Katalog</button>
+    <button onclick="showCart()">Keranjang (<span id="cart-count">0</span>)</button>
+</header>
+
+<div id="catalog" class="container">
+    <div class="card">
+        <h3>Buku A5</h3>
+        <p>Rp 25.000</p>
+        <button class="btn" onclick="addToCart('Buku A5', 25000)">Beli</button>
+    </div>
+    <div class="card">
+        <h3>Paket Pen</h3>
+        <p>Rp 15.000</p>
+        <button class="btn" onclick="addToCart('Paket Pen', 15000)">Beli</button>
+    </div>
+</div>
+
+<div id="checkout-section" style="display:none;">
+    <h2>Ringkasan Belanja</h2>
+    <ul id="cart-items"></ul>
+    <h3 id="total-price">Total: Rp 0</h3>
+    <button class="btn" style="background: green;" onclick="pay()">Bayar Sekarang</button>
+</div>
+
+<script>
+    /* JavaScript: Logika (Mirip dengan State Management) */
+    let cart = [];
+
+    function addToCart(name, price) {
+        cart.push({name, price});
+        document.getElementById('cart-count').innerText = cart.length;
+        alert(name + " ditambahkan!");
+    }
+
+    function showCatalog() {
+        document.getElementById('catalog').style.display = 'grid';
+        document.getElementById('checkout-section').style.display = 'none';
+    }
+
+    function showCart() {
+        document.getElementById('catalog').style.display = 'none';
+        document.getElementById('checkout-section').style.display = 'block';
+        let list = document.getElementById('cart-items');
+        list.innerHTML = '';
+        let total = 0;
+        cart.forEach(item => {
+            list.innerHTML += `<li>${item.name} - Rp ${item.price}</li>`;
+            total += item.price;
+        });
+        document.getElementById('total-price').innerText = "Total: Rp " + total;
+    }
+
+    function pay() {
+        alert("Pembayaran Berhasil! Terima kasih.");
+        cart = [];
+        document.getElementById('cart-count').innerText = "0";
+        showCatalog();
+    }
+</script>
+
+</body>
+</html>
